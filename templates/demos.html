@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}AI Detection Products - AuthenCheck{% endblock %}
+
+{% block content %}
+<div class="upload-section">
+    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom: 2rem;">
+        <div class="nav-brand-icon" style="width:48px; height:48px; font-size:24px;">A</div>
+        <h2 style="margin:0; color:#004a91;">AuthenCheck Demos</h2>
+    </div>
+    
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon">📹</div>
+            <h3>Deepfake Detection</h3>
+            <p>Advanced AI models analyze videos and images for manipulation signs using facial mapping, audio synchronization, and texture analysis.</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-icon">📄</div>
+            <h3>Text Analysis</h3>
+            <p>NLP algorithms verify claims in news articles and social media posts against trusted databases and fact-checking sources.</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-icon">🔌</div>
+            <h3>Browser Extension</h3>
+            <p>Get real-time authenticity scores while browsing social media with our browser extension.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

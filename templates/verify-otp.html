@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Verify OTP - AuthenCheck{% endblock %}
+
+{% block content %}
+<div class="upload-section">
+    <div class="upload-container" style="max-width: 450px; margin: 3rem auto;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <div class="nav-brand-icon" style="margin: 0 auto 1rem;">A</div>
+            <h2 style="color: #004a91; margin-bottom: 0.5rem;">Verify Your Account</h2>
+            <p style="color: #666;">We've sent a 6-digit OTP to:</p>
+            {% if verification_method == 'email' and pending_email %}
+            <p style="color: #004a91; font-weight: 600;">Email: {{ pending_email }}</p>
+            {% elif verification_method == 'phone' and pending_phone %}
+            <p style="color: #004a91; font-weight: 600;">Phone: {{ pending_phone }}</p>
+            {% endif %}
+            {% if not otp_sent %}
+            <p style="color: #ff6b6b; font-size: 0.9rem; margin-top: 0.5rem;">Note: If you don't receive the OTP, check the server console logs for development mode.</p>
+            {% endif %}
+        </div>
+        
+        {% if error %}
+        <div style="background: #ff6b6b; color: white; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/verify-otp">
+            <div class="form-group">
+                <label for="otp">Enter OTP</label>
+                <input type="text" id="otp" name="otp" placeholder="Enter 6-digit code" pattern="[0-9]{6}" required autofocus>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 1.5rem;">Verify</button>
+        </form>
+
+        <form method="POST" action="/resend-otp" style="text-align:center;">
+            <button type="submit" class="btn-secondary">Resend OTP</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="/signup" style="color: #16F7FA; text-decoration: none;">← Change details</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AuthenCheck - AI-Powered Deepfake Detection">
+    <title>{% block title %}AuthenCheck{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="alternate icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="light-mode">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <div class="nav-brand-icon">A</div>
+            <span>AuthenCheck</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/" {% if request.path == '/' %}class="active"{% endif %}>Home</a></li>
+            <li><a href="/detect" {% if request.path == '/detect' or request.path == '/Detect' %}class="active"{% endif %}>Detection</a></li>
+            <li><a href="/about" {% if request.path == '/about' %}class="active"{% endif %}>About</a></li>
+            <li><a href="/contact" {% if request.path == '/contact' %}class="active"{% endif %}>Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            {% if session.get('user_id') %}
+            <a href="/logout" class="btn-secondary">Logout</a>
+            <span style="color: #004a91; font-weight: 600;">{{ session.get('user_name', 'User') }}</span>
+            {% else %}
+            <a href="/login" class="btn-secondary">Login</a>
+            <a href="/signup" class="btn-primary">Sign up</a>
+            {% endif %}
+            <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">🌙</button>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div style="position: fixed; top: 80px; right: 20px; z-index: 10000;">
+                {% for category, message in messages %}
+                    <div style="background: {% if category == 'success' %}#4ecca3{% else %}#ff6b6b{% endif %}; color: white; padding: 1rem 1.5rem; border-radius: 10px; margin-bottom: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); min-width: 300px;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1rem;">
+                <div style="width: 32px; height: 32px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #4ecca3; font-weight: bold;">A</div>
+                <span style="font-size: 1.5rem; font-weight: 700;">AuthenCheck</span>
+            </div>
+            <p style="margin-bottom: 1rem; font-size: 1.1rem;">Combating misinformation with AI-powered verification</p>
+            <div class="footer-links">
+                <a href="/about">About Us</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/api">API Documentation</a>
+                <a href="/contact">Contact</a>
+                <a href="/logout">Logout</a>
+            </div>
+            <div class="social-icons">
+                <a href="#" class="social-icon">🐦</a>
+                <a href="#" class="social-icon">f</a>
+                <a href="#" class="social-icon">in</a>
+                <a href="#" class="social-icon">🐙</a>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">© 2025 AuthenCheck. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

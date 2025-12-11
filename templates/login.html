@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Login - AuthenCheck{% endblock %}
+
+{% block content %}
+<div class="upload-section">
+    <div class="upload-container" style="max-width: 450px; margin: 3rem auto;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <div class="nav-brand-icon" style="margin: 0 auto 1rem;">A</div>
+            <h2 style="color: #004a91; margin-bottom: 0.5rem;">Welcome Back</h2>
+            <p style="color: #666;">Sign in to your AuthenCheck account</p>
+        </div>
+        
+        {% if error %}
+        <div style="background: #ff6b6b; color: white; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        {% if success %}
+        <div style="background: #4ecca3; color: white; padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+            {{ success }}
+        </div>
+        {% endif %}
+        
+        <form method="POST" action="/login" id="login-form">
+            <div class="form-group">
+                <label for="login_identifier">Email Address or Phone Number</label>
+                <input type="text" id="login_identifier" name="login_identifier" placeholder="your.email@example.com or +1234567890" required autofocus>
+                <small style="color: #666; font-size: 0.9rem;">Enter your email or phone number</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="remember" style="cursor: pointer;">
+                    <span style="color: #666;">Remember me</span>
+                </label>
+                <a href="/forgot-password" style="color: #16F7FA; text-decoration: none;">Forgot password?</a>
+            </div>
+            
+            <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 1.5rem;">Sign In</button>
+        </form>
+        
+        <div style="text-align: center; padding-top: 1.5rem; border-top: 2px solid #E0F2F7;">
+            <p style="color: #666; margin-bottom: 1rem;">Don't have an account?</p>
+            <a href="/signup" class="btn-secondary" style="width: 100%; display: inline-block; text-align: center;">Create Account</a>
+        </div>
+        
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="/" style="color: #16F7FA; text-decoration: none;">← Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

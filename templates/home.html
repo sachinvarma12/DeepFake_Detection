@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Home - AuthenCheck{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Detect Deepfakes with<br>AI-Powered Precision</h1>
+        <p>AuthenCheck uses advanced neural networks to identify AI-generated content and misinformation in real-time, protecting individuals and organizations from digital deception.</p>
+        <div class="hero-buttons">
+            {% if session.get('user_id') %}
+                <a href="/detect" class="btn-primary">Get Started</a>
+            {% else %}
+                <a href="/login" class="btn-primary">Login to Get Started</a>
+                <a href="/signup" class="btn-secondary" style="margin-left: 1rem;">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='react/media/bgimage.14b90305.jpg') }}" alt="AI Detection">
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="upload-section">
+    <div class="section-header">
+        <h2>Verify Content Authenticity</h2>
+        <p>Upload media or paste a URL to check for AI-generated manipulation</p>
+    </div>
+</section>
+
+<!-- Cards Section -->
+<section class="upload-section">
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon">📹</div>
+            <h3>Deepfake Detection</h3>
+            <p>Advanced AI models analyze videos and images for manipulation signs using facial mapping, audio synchronization, and texture analysis.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">📄</div>
+            <h3>Text Analysis</h3>
+            <p>NLP algorithms verify claims in news articles and social media posts against trusted databases and fact-checking sources.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔌</div>
+            <h3>Browser Extension</h3>
+            <p>Get real-time authenticity scores while browsing social media with our browser extension.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

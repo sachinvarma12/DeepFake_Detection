@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing - AuthenCheck{% endblock %}
+
+{% block content %}
+<div class="upload-section">
+    <div class="section-header">
+        <h2>Flexible Pricing</h2>
+        <p>Designed to match individuals, teams, and enterprises</p>
+    </div>
+    
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <div class="pricing-icon">🌱</div>
+            <h3>Starter</h3>
+            <p style="color: #666; margin-bottom: 1rem;">For personal use and demos</p>
+            <div class="price">$0</div>
+            <ul class="pricing-features">
+                <li>10 checks/month</li>
+                <li>Basic reports</li>
+                <li>Email support</li>
+            </ul>
+            <a href="/detect" class="btn-primary" style="margin-top: 1rem; display: inline-block;">Get Started</a>
+        </div>
+        
+        <div class="pricing-card">
+            <div class="pricing-icon">🚀</div>
+            <h3>Pro</h3>
+            <p style="color: #666; margin-bottom: 1rem;">For professionals and startups</p>
+            <div class="price">$29</div>
+            <ul class="pricing-features">
+                <li>1,000 checks/month</li>
+                <li>Advanced analysis</li>
+                <li>API access</li>
+                <li>Priority support</li>
+            </ul>
+            <a href="/detect" class="btn-primary" style="margin-top: 1rem; display: inline-block;">Get Started</a>
+        </div>
+        
+        <div class="pricing-card">
+            <div class="pricing-icon">🏢</div>
+            <h3>Enterprise</h3>
+            <p style="color: #666; margin-bottom: 1rem;">Custom solutions at scale</p>
+            <div class="price">Talk to us</div>
+            <ul class="pricing-features">
+                <li>Unlimited checks</li>
+                <li>SLA & SSO</li>
+                <li>On-prem options</li>
+                <li>Dedicated support</li>
+            </ul>
+            <a href="/contact" class="btn-primary" style="margin-top: 1rem; display: inline-block;">Contact Sales</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

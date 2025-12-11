@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Detect Deepfake - AuthenCheck{% endblock %}
+
+{% block content %}
+<div class="upload-section">
+    <div class="upload-container">
+        <h2 style="text-align: center; color: #004a91; margin-bottom: 2rem;">IS YOUR VIDEO FAKE ? CHECK IT !</h2>
+        
+        <!-- Upload Form -->
+        <form id="upload-form" method="POST" action="/Detect" enctype="multipart/form-data">
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">☁️</div>
+                <h3>Drag & Drop Files Here</h3>
+                <p>Supported formats: MP4, MOV, JPG, PNG, MP3</p>
+                <p style="margin-bottom: 1.5rem;">Maximum file size: 500MB</p>
+                <button type="button" class="btn-primary" onclick="document.getElementById('video-input').click()">Choose Files</button>
+                <input type="file" id="video-input" name="video" class="file-input" accept="video/*,image/*" required>
+                <p id="file-name" style="display: none; margin-top: 1rem; color: #004a91; font-weight: 600;"></p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button type="submit" id="submit-btn" class="btn-primary" style="display: none;">Analyze Video</button>
+            </div>
+        </form>
+        
+        <!-- Mode Buttons -->
+        <div style="display:flex; gap:1rem; justify-content:center; margin-top:1.5rem;">
+            <button id="mode-video" class="btn-primary" style="padding:0.6rem 1rem;">Video/Image</button>
+            <button id="mode-text" class="btn-secondary" style="padding:0.6rem 1rem;">Text Analysis</button>
+            <button id="mode-extension" class="btn-secondary" style="padding:0.6rem 1rem;">Browser Extension</button>
+        </div>
+
+        <!-- Text Analysis Section (hidden by default) -->
+        <div id="text-analysis-section" style="display:none; margin-top:2rem;">
+            <h3 style="text-align:center; color:#004a91; margin-bottom:1rem;">Text Analysis</h3>
+            <div style="display:flex; flex-direction:column; gap:0.5rem; align-items:center;">
+                <textarea id="text-input" rows="8" style="width:90%; max-width:800px; padding:1rem; border-radius:8px; border:1px solid #e0e0e0;" placeholder="Paste text to check for likely AI-generation or manipulation..."></textarea>
+                <div>
+                    <button id="analyze-text-btn" class="btn-primary">Analyze Text</button>
+                </div>
+                <p style="width:90%; max-width:800px; color:#666; text-align:center;">Tip: For best results, paste multiple sentences (at least 30–50 words).</p>
+            </div>
+        </div>
+
+        <!-- Browser Extension info -->
+        <div id="extension-section" style="display:none; margin-top:2rem; text-align:center;">
+            <h3 style="color:#004a91;">Browser Extension (optional)</h3>
+            <p style="max-width:800px; margin:0 auto; color:#666;">You can add a simple browser extension that sends page text or media URLs to this service for quick checks. For now, you can copy the URL or text and use the tools above. If you'd like, I can scaffold a lightweight Chrome extension that sends selected text to <code>/analyze_text</code>.</p>
+        </div>
+        
+        <!-- OR Separator -->
+        <div class="url-input-section">
+            <div style="text-align: center; margin: 2rem 0;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="flex: 1; height: 2px; background: #E0F2F7;"></div>
+                    <span style="color: #666; font-weight: 600;">OR</span>
+                    <div style="flex: 1; height: 2px; background: #E0F2F7;"></div>
+                </div>
+            </div>
+            
+            <div class="url-input-container">
+                <input type="text" class="url-input" placeholder="Paste URL from social media, news site, or messaging platform">
+                <select class="url-select">
+                    <option>Auto</option>
+                    <option>Video</option>
+                    <option>Image</option>
+                    <option>Audio</option>
+                </select>
+                <button type="button" class="btn-primary">Analyze</button>
+            </div>
+        </div>
+        
+        <!-- Loading -->
+        <div class="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 1rem; color: #004a91;">Analyzing video... This may take a moment.</p>
+        </div>
+        
+        <!-- Results Section -->
+        <div class="results-section">
+            <h3 style="text-align: center; color: #004a91; margin-bottom: 2rem;">Content Authenticity Report</h3>
+            
+            <div class="result-score">
+                <div class="score-circle">
+                    <span class="score-value">0%</span>
+                </div>
+                <div class="result-title">
+                    <h2>Likely Authentic</h2>
+                    <p>This content shows minimal signs of AI manipulation</p>
+                </div>
+            </div>
+            
+            <ul class="breakdown-list">
+                <li>
+                    <span>Facial Manipulation Detection</span>
+                    <span id="facial-result">Low Confidence</span>
+                </li>
+                <li>
+                    <span>Audio Authenticity</span>
+                    <span id="audio-result">92%</span>
+                </li>
+                <li>
+                    <span>Texture Analysis</span>
+                    <span id="texture-result">87% Consistent</span>
+                </li>
+            </ul>
+            
+            <div class="confidence-display" style="margin-top: 2rem; margin-bottom: 3rem; padding: 1.5rem; background: rgba(22, 247, 250, 0.1); border-radius: 10px;">
+                <div style="margin-bottom: 1rem;">
+                    <strong style="color: #004a91;">Result:</strong> 
+                    <span id="result-output" style="color: #16F7FA; font-size: 1.3rem; font-weight: 700;">-</span>
+                </div>
+                <div>
+                    <strong style="color: #004a91;">Confidence:</strong> 
+                    <span id="confidence-value" style="color: #16F7FA; font-size: 1.3rem; font-weight: 700;">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if data %}
+<script type="text/JavaScript">
+    window.data = {{ data|safe }};
+    console.log('Data received:', window.data);
+</script>
+{% endif %}
+{% endblock %}
+
